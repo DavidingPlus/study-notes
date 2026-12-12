@@ -1,11 +1,11 @@
 ---
-title: 牛客 Linux
-categories:
-  - Linux 学习
-  - 用户层
-abbrlink: ff333d31
-date: 2023-09-21 01:00:00
+title: "牛客 Linux"
+slug: "ff333d31"
+published: 2023-09-21 01:00:00
 updated: 2023-09-21 01:00:00
+category: "Linux 学习 / 用户层"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

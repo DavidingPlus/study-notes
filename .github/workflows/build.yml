@@ -85,20 +85,20 @@ jobs:
           token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
 
       # 进行同步
-      - name: Sync posts to source/_posts
+      - name: Sync posts to src/content/posts
         run: |
 
-          rm -rf blog/source/_posts/*
-          cp -r public/* blog/source/_posts/
+          mkdir -p blog/src/content/posts
+          rm -rf blog/src/content/posts/*
+          cp -r public/* blog/src/content/posts/
           cd blog/
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add source/_posts/
-
+          git add src/content/posts/
           if git diff --cached --quiet; then
-            echo "No changes to commit."
+            echo "No post changes to sync."
             exit 0
           fi
 

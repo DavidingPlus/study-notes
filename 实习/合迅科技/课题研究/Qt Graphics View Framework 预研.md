@@ -1,12 +1,11 @@
 ---
-title: Qt Graphics View Framework 预研
-categories:
-  - 实习
-  - 合迅科技
-  - 课题研究
-abbrlink: e2c22a62
-date: 2024-07-19 15:10:00
+title: "Qt Graphics View Framework 预研"
+slug: "e2c22a62"
+published: 2024-07-19 15:10:00
 updated: 2024-07-19 15:10:00
+category: "实习 / 合迅科技 / 课题研究"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

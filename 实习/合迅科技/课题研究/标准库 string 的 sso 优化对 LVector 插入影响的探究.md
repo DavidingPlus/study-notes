@@ -1,12 +1,11 @@
 ---
-title: 标准库 string 的 sso 优化对 LVector 插入影响的探究
-categories:
-  - 实习
-  - 合迅科技
-  - 课题研究
-abbrlink: 6cd9fef5
-date: 2024-02-28 17:55:00
+title: "标准库 string 的 sso 优化对 LVector 插入影响的探究"
+slug: "6cd9fef5"
+published: 2024-02-28 17:55:00
 updated: 2024-02-29 10:15:00
+category: "实习 / 合迅科技 / 课题研究"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

@@ -1,11 +1,11 @@
 ---
-title: F2FS 文件系统
-categories:
-  - Linux 学习
-  - 内核层
-abbrlink: 257909f0
-date: 2025-12-24 17:30:00
+title: "F2FS 文件系统"
+slug: "257909f0"
+published: 2025-12-24 17:30:00
 updated: 2025-12-29 17:30:00
+category: "Linux 学习 / 内核层"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

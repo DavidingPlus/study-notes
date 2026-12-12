@@ -1,10 +1,11 @@
 ---
-title: 搭建自己的 teamspeak 服务器
-categories:
-  - 一些技巧
-abbrlink: eb8579d8
-date: 2024-08-16 19:46:14
+title: "搭建自己的 teamspeak 服务器"
+slug: "eb8579d8"
+published: 2024-08-16 19:46:14
 updated: 2024-08-20 14:10:00
+category: "一些技巧"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

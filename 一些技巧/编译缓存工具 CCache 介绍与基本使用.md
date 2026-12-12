@@ -1,10 +1,11 @@
 ---
-title: 编译缓存工具 CCache 介绍与基本使用
-categories:
-  - 一些技巧
-abbrlink: 2f8a8633
-date: 2024-07-30 17:05:00
+title: "编译缓存工具 CCache 介绍与基本使用"
+slug: "2f8a8633"
+published: 2024-07-30 17:05:00
 updated: 2024-08-19 16:35:00
+category: "一些技巧"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

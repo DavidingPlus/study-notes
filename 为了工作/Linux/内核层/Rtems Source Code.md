@@ -1,11 +1,11 @@
 ---
-title: Rtems Source Code
-categories:
-  - Linux 学习
-  - 内核层
-abbrlink: 4936fe45
-date: 2025-05-19 12:50:00
+title: "Rtems Source Code"
+slug: "4936fe45"
+published: 2025-05-19 12:50:00
 updated: 2025-06-18 17:20:00
+category: "Linux 学习 / 内核层"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>
@@ -16,7 +16,7 @@ RTEMS（Real‑Time Executive for Multiprocessor Systems）是一款始于 1988 
 
 本文章用于记录阅读 Rtems 内核源码的笔记，尝试理解其中的逻辑。Rtems 内核的版本是 6.1，在线代码网站见 [https://rtems.davidingplus.cn/lxr/source/](https://rtems.davidingplus.cn/lxr/source/)。
 
-本文章中涉及到的源码摘抄见项目 [DavidingPlus/rtems-source-code: Rtems 源码阅读。](https://github.com/DavidingPlus/rtems-source-code)。
+本文章中涉及到的源码摘抄见项目 [DavidingPlus/rtems-source-code: Rtems 源码阅读](https://github.com/DavidingPlus/rtems-source-code)。
 
 <!-- more -->
 

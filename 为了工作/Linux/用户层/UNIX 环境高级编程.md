@@ -1,11 +1,11 @@
 ---
-title: UNIX 环境高级编程
-categories:
-  - Linux 学习
-  - 用户层
-abbrlink: 6fbfe9af
-date: 2024-06-20 23:05:00
+title: "UNIX 环境高级编程"
+slug: "6fbfe9af"
+published: 2024-06-20 23:05:00
 updated: 2024-11-07 16:25:00
+category: "Linux 学习 / 用户层"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

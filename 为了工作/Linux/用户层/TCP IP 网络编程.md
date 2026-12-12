@@ -1,18 +1,18 @@
 ---
-title: TCP IP 网络编程
-categories:
-  - Linux 学习
-  - 用户层
-abbrlink: c5690fb7
-date: 2024-06-20 23:00:00
+title: "TCP IP 网络编程"
+slug: "c5690fb7"
+published: 2024-06-20 23:00:00
 updated: 2024-06-20 23:00:00
+category: "Linux 学习 / 用户层"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>
 
 # 前言
 
-里面需要很多计算机网络的知识，我也懒得写了，在计算机网络复习当中有写到，这是文章的链接：[计算机网络期末复习](https://blog.davidingplus.cn/posts/b9598422.html)
+里面需要很多计算机网络的知识，我也懒得写了，在计算机网络复习当中有写到，这是文章的链接：[计算机网络期末复习](/posts/fe75e45c/)
 
 # 第一章 理解网络编程和套接字
 

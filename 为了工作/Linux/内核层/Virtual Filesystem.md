@@ -1,11 +1,11 @@
 ---
-title: Virtual Filesystem
-categories:
-  - Linux 学习
-  - 内核层
-abbrlink: 68b0f3fd
-date: 2024-12-24 16:05:00
+title: "Virtual Filesystem"
+slug: "68b0f3fd"
+published: 2024-12-24 16:05:00
 updated: 2024-12-31 16:00:00
+category: "Linux 学习 / 内核层"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

@@ -1,12 +1,11 @@
 ---
-title: 在 X11 下使用 cairo 引擎绘制图形
-categories:
-  - 实习
-  - 合迅科技
-  - 课题研究
-abbrlink: '70513923'
-date: 2024-07-02 18:30:00
+title: "在 X11 下使用 cairo 引擎绘制图形"
+slug: "70513923"
+published: 2024-07-02 18:30:00
 updated: 2024-07-16 16:30:00
+category: "实习 / 合迅科技 / 课题研究"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

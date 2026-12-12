@@ -1,11 +1,11 @@
 ---
-title: 操作系统 PV 程序题
-categories:
-  - 校内课程
-  - 操作系统
-abbrlink: cc15ddd9
-date: 2023-09-18 04:00:00
+title: "操作系统 PV 程序题"
+slug: "cc15ddd9"
+published: 2023-09-18 04:00:00
 updated: 2023-09-18 04:00:00
+category: "校内课程 / 操作系统"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

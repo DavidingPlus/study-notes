@@ -1,10 +1,11 @@
 ---
-title: C++ Primer
-categories:
-  - Cpp 学习
-abbrlink: d23e5b67
-date: 2024-06-20 23:15:00
+title: "C++ Primer"
+slug: "d23e5b67"
+published: 2024-06-20 23:15:00
 updated: 2024-06-20 23:15:00
+category: "Cpp 学习"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

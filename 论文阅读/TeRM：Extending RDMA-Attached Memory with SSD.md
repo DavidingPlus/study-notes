@@ -1,10 +1,11 @@
 ---
-title: TeRM：Extending RDMA-Attached Memory with SSD
-categories:
-  - 论文阅读
-abbrlink: 2d325f6a
-date: 2024-11-12 18:25:00
+title: "TeRM：Extending RDMA-Attached Memory with SSD"
+slug: "2d325f6a"
+published: 2024-11-12 18:25:00
 updated: 2024-11-12 20:05:00
+category: "论文阅读"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

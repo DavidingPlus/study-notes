@@ -1,10 +1,11 @@
 ---
-title: 使用 git
-categories:
-  - 一些技巧
-abbrlink: 13ca1b18
-date: 2024-04-24 20:15:00
+title: "使用 git"
+slug: "13ca1b18"
+published: 2024-04-24 20:15:00
 updated: 2025-03-24 22:45:00
+category: "一些技巧"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

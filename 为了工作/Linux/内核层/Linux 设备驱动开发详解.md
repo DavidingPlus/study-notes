@@ -1,11 +1,11 @@
 ---
-title: Linux 设备驱动开发详解
-categories:
-  - Linux 学习
-  - 内核层
-abbrlink: 484892ff
-date: 2024-10-24 15:00:00
+title: "Linux 设备驱动开发详解"
+slug: "484892ff"
+published: 2024-10-24 15:00:00
 updated: 2024-12-11 15:40:00
+category: "Linux 学习 / 内核层"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>
@@ -941,7 +941,7 @@ int fsetpos(FILE *stream, const fpos_t *pos);
 int fseek(FILE *stream, long offset, int whence);
 ```
 
-更多的具体用法和细节请参考另一篇博客 [https://blog.davidingplus.cn/posts/9e44c3b9.html](https://blog.davidingplus.cn/posts/9e44c3b9.html) 的第五章。
+更多的具体用法和细节请参考另一篇博客 [/posts/6fbfe9af/](/posts/6fbfe9af/) 的第五章。
 
 3. 关闭
 
@@ -2719,7 +2719,7 @@ select() 和 poll() 系统调用最终会使设备驱动中的 poll() 函数被�
 
 ### 应用程序中的轮询编程
 
-此部分请参考博客 [https://blog.davidingplus.cn/posts/2adb5565.html](https://blog.davidingplus.cn/posts/2adb5565.html) 的第四章网络编程中 I/O 多路复用技术的部分。
+此部分请参考博客 [/posts/ff333d31/](/posts/ff333d31/) 的第四章网络编程中 I/O 多路复用技术的部分。
 
 ### 设备驱动中的轮询编程
 
@@ -2821,7 +2821,7 @@ TODO
 
 ### 信号的接收
 
-在用户程序当中进行捕获信号。可使用 signal() 或 sigaction() 函数捕获信号。这两个函数的具体使用见博客 [https://blog.davidingplus.cn/posts/2adb5565.html](https://blog.davidingplus.cn/posts/2adb5565.html) 的第二章进程间通信的信号部分。
+在用户程序当中进行捕获信号。可使用 signal() 或 sigaction() 函数捕获信号。这两个函数的具体使用见博客 [/posts/ff333d31/](/posts/ff333d31/) 的第二章进程间通信的信号部分。
 
 使用信号实现异步通知的用户层代码示例如下：
 
@@ -5277,5 +5277,5 @@ DMA 操作可能导致 Cache 不一致性的问题，故对于 DMA 缓冲，应�
 
 # 块设备驱动
 
-见文章 [https://blog.davidingplus.cn/posts/69869e7f.html](https://blog.davidingplus.cn/posts/69869e7f.html)。
+见文章 [/posts/69869e7f/](/posts/69869e7f/)。
 

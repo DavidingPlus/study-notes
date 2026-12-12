@@ -1,10 +1,11 @@
 ---
-title: 侯捷老师 C++ 课程
-categories:
-  - Cpp 学习
-abbrlink: 2abc6e08
-date: 2023-09-20 01:00:00
+title: "侯捷老师 C++ 课程"
+slug: "2abc6e08"
+published: 2023-09-20 01:00:00
 updated: 2023-09-20 01:00:00
+category: "Cpp 学习"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>

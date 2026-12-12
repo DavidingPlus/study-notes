@@ -1,10 +1,12 @@
 ---
-title: tips
-categories:
-  - 一些技巧
-abbrlink: 642c4108
-date: 2024-06-26 16:05:00
+title: "tips"
+slug: "642c4108"
+published: 2024-06-26 16:05:00
 updated: 2026-05-19 20:30:00
+category: "一些技巧"
+draft: false
+lang: zh_CN
+top: 2
 ---
 
 <meta name="referrer" content="no-referrer"/>

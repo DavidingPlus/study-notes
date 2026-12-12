@@ -1,12 +1,11 @@
 ---
-title: 使用 Woboq CodeBrowser 搭建源代码网站
-categories:
-  - 实习
-  - 合迅科技
-  - 课题研究
-abbrlink: a98e1d5b
-date: 2024-07-18 21:20:00
+title: "使用 Woboq CodeBrowser 搭建源代码网站"
+slug: "a98e1d5b"
+published: 2024-07-18 21:20:00
 updated: 2024-07-30 16:00:00
+category: "实习 / 合迅科技 / 课题研究"
+draft: false
+lang: zh_CN
 ---
 
 <meta name="referrer" content="no-referrer"/>
