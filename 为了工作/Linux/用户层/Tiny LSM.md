@@ -19,7 +19,7 @@ lang: zh_CN
 
 Lab 1 实现的是一个内存有序 KV 容器：既可以快速读写单个 Key，也可以按 Key 的顺序访问一段数据。后续的 MemTable 将以它为基础组织内存数据。
 
-![跳表在 LSM Tree 中的位置](./Tiny LSM.assets/00-lsm-context.svg)
+![跳表在 LSM Tree 中的位置](https://cdn.davidingplus.cn/images/2026/12/14/00-lsm-context.svg)
 
 <!-- more -->
 
@@ -29,7 +29,7 @@ Lab 1 实现的是一个内存有序 KV 容器：既可以快速读写单个 Key
 
 普通有序链表查找一个元素需要逐个比较；跳表则在底层链表之上增加若干层稀疏索引，通过高层指针跳过中间节点。
 
-![多层双向跳表](./Tiny LSM.assets/01-skiplist.svg)
+![多层双向跳表](https://cdn.davidingplus.cn/images/2026/12/14/01-skiplist.svg)
 
 - Level 0 包含所有数据节点，高层只包含其中一部分。
 - 每一层都是有序链表，节点一旦出现在某层，就一定出现在所有更低的层。
@@ -41,7 +41,7 @@ Lab 1 实现的是一个内存有序 KV 容器：既可以快速读写单个 Key
 
 以查找 `"40"` 为例，从 HEAD 的最高活动层开始，先跳到 10，再跳到 30；继续向右会超过目标，于是下降，直到在 Level 0 找到候选节点 40。
 
-![查找 40 的搜索路径](./Tiny LSM.assets/02-search.svg)
+![查找 40 的搜索路径](https://cdn.davidingplus.cn/images/2026/12/14/02-search.svg)
 
 定位规则：只要后继 Key 小于目标 Key，就继续右移；否则下降一层。最终得到 Level 0 中目标 Key 的前驱，再检查后继是否匹配。
 
@@ -58,7 +58,7 @@ Lab 1 实现的是一个内存有序 KV 容器：既可以快速读写单个 Key
 
 跳表有两个视角：从 SkipList 的逻辑结构看，节点可能同时参与多层链表；从 SkipNode 的物理结构看，内存中只有一个节点对象。
 
-![逻辑层级与物理节点的对应关系](./Tiny LSM.assets/03-node-layout.svg)
+![逻辑层级与物理节点的对应关系](https://cdn.davidingplus.cn/images/2026/12/14/03-node-layout.svg)
 
 因此，节点内部需要为每一层分别维护 `m_forward[i]` 和 `m_backward[i]`。图中节点 10 的 `m_forward[0]`、`m_forward[1]` 指向同一个节点 20，而 `m_forward[2]` 指向节点 30。
 
@@ -73,7 +73,7 @@ HEAD 的指针数组按最大层数分配，普通节点则按自身的高度分
 
 ### 2.2 forward 与 backward 的所有权设计
 
-![shared_ptr 与 weak_ptr 的关系](./Tiny LSM.assets/04-ownership.svg)
+![shared_ptr 与 weak_ptr 的关系](https://cdn.davidingplus.cn/images/2026/12/14/04-ownership.svg)
 
 如果前驱和后继都使用 `shared_ptr`，相邻节点会互相持有所有权，外部引用消失后仍无法释放。因此后继使用 `shared_ptr`，前驱使用 `weak_ptr`，访问前驱时通过 `lock()` 获取临时强引用。
 
@@ -83,11 +83,11 @@ HEAD 的指针数组按最大层数分配，普通节点则按自身的高度分
 
 `randomLevel()` 决定新节点参与多少层链表，而不是决定它插入的位置。返回 4 表示该节点参与 Level 0～3。
 
-![随机高度形成的索引结构](./Tiny LSM.assets/05-random-level.svg)
+![随机高度形成的索引结构](https://cdn.davidingplus.cn/images/2026/12/14/05-random-level.svg)
 
 采用抛硬币式的随机晋升：初始高度为 1，每次以 50% 的概率增加一层，直到失败或达到最大层数。
 
-![每层的晋升概率和期望节点数量](./Tiny LSM.assets/06-level-probability.svg)
+![每层的晋升概率和期望节点数量](https://cdn.davidingplus.cn/images/2026/12/14/06-level-probability.svg)
 
 例如 1024 个节点中，预计约 512 个进入 Level 1、256 个进入 Level 2。图中的概率表示节点**至少到达该层**的概率。
 
@@ -97,7 +97,7 @@ HEAD 的指针数组按最大层数分配，普通节点则按自身的高度分
 
 假设插入 Key `"25"`，随机高度为 2。
 
-![插入节点前后及各层前驱](./Tiny LSM.assets/07-insertion.svg)
+![插入节点前后及各层前驱](https://cdn.davidingplus.cn/images/2026/12/14/07-insertion.svg)
 
 插入可以拆成两个阶段：
 
@@ -112,7 +112,7 @@ HEAD 的指针数组按最大层数分配，普通节点则按自身的高度分
 
 假设删除刚才插入的 25，只需在它参与的 Level 0 和 Level 1 分别执行局部重连。
 
-![删除节点前后的双向连接变化](./Tiny LSM.assets/08-removal.svg)
+![删除节点前后的双向连接变化](https://cdn.davidingplus.cn/images/2026/12/14/08-removal.svg)
 
 找到目标节点后，通过它自身的 backward 和 forward 获得各层前驱与后继，直接让两者重新连接。如果后继为空，只更新前驱即可。最高活动层为空时可以降低当前层数，但至少保留一层。
 
@@ -150,7 +150,7 @@ HEAD 的指针数组按最大层数分配，普通节点则按自身的高度分
 
 ### 3.2 有序遍历
 
-![迭代器沿着 Level 0 前进](./Tiny LSM.assets/09-iterator.svg)
+![迭代器沿着 Level 0 前进](https://cdn.davidingplus.cn/images/2026/12/14/09-iterator.svg)
 
 跳表的高层用于搜索，**全量遍历只使用 Level 0**，否则会跳过数据。
 
@@ -172,7 +172,7 @@ HEAD 的指针数组按最大层数分配，普通节点则按自身的高度分
 
 字符串按字典序排列时，相同前缀的 Key 自然形成连续区间。
 
-![前缀 user 的左闭右开区间](./Tiny LSM.assets/10-prefix.svg)
+![前缀 user 的左闭右开区间](https://cdn.davidingplus.cn/images/2026/12/14/10-prefix.svg)
 
 `begin_preffix` 定位第一个匹配节点，`end_preffix` 定位匹配区间之后的第一个节点（保留官方接口中的拼写）。例如查找 `"user:"`，结果为 `user:01`、`user:02`、`user:03`。
 
@@ -182,7 +182,7 @@ HEAD 的指针数组按最大层数分配，普通节点则按自身的高度分
 
 前缀只是连续范围的一种情况。`iters_monotony_predicate` 将其推广到通过函数描述的连续区间，要求谓词不仅能判断是否匹配，还能告诉跳表应该向哪个方向搜索。
 
-![单调谓词的三种返回值](./Tiny LSM.assets/11-predicate.svg)
+![单调谓词的三种返回值](https://cdn.davidingplus.cn/images/2026/12/14/11-predicate.svg)
 
 以查找 `["25", "60")` 为例：
 
@@ -201,7 +201,7 @@ HEAD 的指针数组按最大层数分配，普通节点则按自身的高度分
 
 官方实验建议先利用高层索引找到任意匹配节点，再从该节点向左右两侧确定范围。
 
-![从区间中的节点 40 向两侧确定边界](./Tiny LSM.assets/12-range-boundary.svg)
+![从区间中的节点 40 向两侧确定边界](https://cdn.davidingplus.cn/images/2026/12/14/12-range-boundary.svg)
 
 例子中先命中 40：向左通过 backward 找到最左匹配节点 30，向右通过 forward 找到最右匹配节点 50。最后取 50 在 Level 0 的后继 60 作为结束迭代器。
 
