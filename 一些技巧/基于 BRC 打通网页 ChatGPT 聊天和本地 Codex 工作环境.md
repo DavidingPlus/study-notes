@@ -2,7 +2,7 @@
 title: "基于 BRC 打通网页 ChatGPT 聊天和本地 Codex 工作环境"
 slug: "b7387f06"
 published: 2026-12-15 15:03:11
-updated: 2026-12-15 15:25:00
+updated: 2026-12-15 20:08:00
 category: "一些技巧"
 draft: false
 lang: zh_CN
@@ -375,24 +375,42 @@ https://mcp.davidingplus.cn/admin
 
 根据官方文档，BRC 需要 Node.js 22.13 或更高版本。
 
-在 PowerShell 中执行：
+我现在在 Windows 上使用 Scoop 安装 NVM for Windows，再通过 NVM 管理 Node.js，而不是直接通过 Scoop 安装某个固定版本的 Node.js。这样可以按项目需要切换 Node.js 版本。
+
+如果尚未安装 NVM，可以参考如下命令（已有环境不需要重复安装）：
+
+```powershell
+scoop install nvm
+nvm install 22.24.0
+nvm use 22.24.0
+```
+
+确认 Node.js 和 npm 可用后，再全局安装 BRC Agent：
 
 ```powershell
 node --version
+npm --version
+nvm default
 npm install -g brc-agent
 npm ls -g brc-agent --depth=0
 ```
 
-本次实际安装记录：
+我目前实际查询到的版本和安装位置如下：
 
 ```text
-D:\Scoop\persist\nodejs22\bin
+Node.js: v22.24.0
+npm: 10.9.9
+D:\Scoop\persist\nvm\nodejs\v22.24.0
 `-- brc-agent@2.0.18
 ```
 
-若希望复现此版本，可使用 `npm install -g brc-agent@2.0.18`，同时确保 Relay 版本兼容。后续升级时应关注官方版本说明。
+通过 NVM 切换 Node.js 版本后，全局 npm 包及命令的可用性可能随版本变化。如果找不到 `brc-agent`，先检查 `node --version`、`npm config get prefix` 和 `npm ls -g brc-agent --depth=0`，必要时在当前 Node.js 版本下重新安装。
 
-### 5.2 启动 Agent
+另外，我使用的 NVM for Windows Community Edition v2.0.1 在 Scoop 安装路径下会提示 `NVM4101`：该路径不属于其官方支持的默认安装布局。当前 Node.js 和 Agent 可以正常使用，但这不代表该布局受到官方支持；新安装时可参考 [NVM for Windows 文档](https://docs.nvm-windows.com) 选择受支持的安装方式。
+
+若希望复现 BRC 版本，可使用 `npm install -g brc-agent@2.0.18`，同时确保 Relay 版本兼容。后续升级时应关注官方版本说明。
+
+### 启动 Agent
 
 我希望 ChatGPT 只接触本地的开发项目目录，因此采用如下命令：
 
@@ -417,7 +435,7 @@ BRC 原本可以加载浏览器自动化、桌面控制及其他扩展插件，�
 
 需要注意，设备显示名称与 Agent 的启动名称可能受到既有配对记录影响，应以管理后台实际显示的设备名称为准。
 
-### 5.3 设备配对
+### 设备配对
 
 第一次启动时，Agent 会提供配对码并引导打开设备验证页面：
 
@@ -442,7 +460,7 @@ sequenceDiagram
 
 Agent 进程需要保持运行，电脑也必须处于可联网状态。如果电脑关机、休眠或 Agent 退出，则 ChatGPT 无法继续访问这台设备。
 
-### 5.4 集成到 Windows Terminal
+### 集成到 Windows Terminal
 
 为了方便日常启动，我希望直接在 Windows Terminal 中创建一个 Profile，而不是额外维护 PowerShell 脚本。
 
@@ -461,6 +479,68 @@ Agent 进程需要保持运行，电脑也必须处于可联网状态。如果�
 ![image-20261215151733828](https://cdn.davidingplus.cn/images/2026/12/15/image-20261215151733828.png)
 
 如需独立的 Profile GUID，可通过 PowerShell 执行 `[guid]::NewGuid()` 生成，再添加 `guid` 字段。这里直接在 Terminal 配置中保存启动命令，不需要额外脚本文件。
+
+## 本地 Linux / WSL Ubuntu 设备接入
+
+除了 Windows 原生环境，我还在同一台寝室台式电脑的 WSL Ubuntu 中维护 Linux 开发项目。Windows 和 WSL 虽然运行在同一台物理电脑上，但对于 BRC 来说，可以分别注册成两个独立的 Agent 设备，使用各自的文件系统路径和 shell。
+
+### 安装与启动 Agent
+
+在 WSL Ubuntu 的终端中执行以下命令，首先确保 Linux 环境自身已经安装兼容版本的 Node.js 和 npm，不依赖 Windows 侧的全局 npm 包：
+
+```bash
+node --version
+npm --version
+npm install -g brc-agent
+npm ls -g brc-agent --depth=0
+```
+
+启动命令与 Windows 版本基本一致，只需改成 Bash 变量语法以及 Linux 路径。以我的 WSL 环境为例，可以将其封装到 brc-agent.sh 中：
+
+```bash
+RelayUrl="https://mcp.davidingplus.cn"
+DeviceName="寝室台式电脑 Wsl Ubuntu"
+AllowedDir="/home/lzx0626/DavidingPlus"
+
+brc-agent --relay "$RelayUrl" --name "$DeviceName" --allow-dir "$AllowedDir" --no-plugins
+```
+
+这里不需要附加 `/mcp`，也不需要 `.cmd` 后缀。首次启动时按照 Agent 的提示在浏览器中完成配对，已经配对的设备正常启动后即可重新连接。以上命令按实际设备名和项目目录整理，Linux 侧的 Node.js 与 Agent 安装版本不在此处假定为与 Windows 相同。
+
+### Windows 与 WSL 独立接入
+
+```mermaid
+flowchart TD
+    Chat["ChatGPT / MCP Client"] --> Relay["BRC Relay"]
+    subgraph PC["寝室台式电脑"]
+        Win["Windows Agent"] --> WinDir["D:\\Workspace"]
+        WSL["WSL Ubuntu Agent"] --> LinuxDir["/home/lzx0626/DavidingPlus"]
+    end
+    Win -->|WSS| Relay
+    WSL -->|WSS| Relay
+```
+
+| Agent 设备名称 | 运行环境 | 允许访问的项目目录 |
+| --- | --- | --- |
+| 寝室台式电脑 | Windows | `D:\Workspace` |
+| 寝室台式电脑 Wsl Ubuntu | Linux / WSL Ubuntu | `/home/lzx0626/DavidingPlus` |
+
+这样，ChatGPT 不必通过 Windows 路径间接访问 WSL 文件系统，而是直接将工具请求发送给运行在 WSL 内的 Agent。两端的在线状态分别由各自 Agent 进程决定。
+
+### 实际读取验证
+
+我已经在 ChatGPT 中成功执行过以下请求：
+
+> 用 BRC 读取一下寝室台式电脑 Wsl Ubuntu 上 `/home/lzx0626/DavidingPlus` 的一级目录，不要修改任何文件。
+
+对应的 Linux 只读查询命令为：
+
+```bash
+cd /home/lzx0626/DavidingPlus
+find . -mindepth 1 -maxdepth 1 -type d -printf '%f\n'
+```
+
+此前实际查询返回了 13 个一级目录，没有修改任何文件。需要注意，WSL Agent 必须保持运行，关闭发行版或结束 Agent 进程后，对应设备会变为离线；Windows Agent 可以继续独立工作。
 
 ## ChatGPT MCP 应用配置
 
@@ -522,7 +602,7 @@ BRC 2.0.18 的完整访问连接在兼容设备在线时可以暴露以下主要
 
 > 请使用 BRC 查询当前已连接的设备列表及其在线状态。
 
-此前已经成功获取在线的 Windows 设备。首次配对名称为 `DavidingPlus`，后续启动命令中使用了更直观的“寝室台式电脑”。
+此前已经成功获取在线的 Windows 设备。首次配对名称为 `DavidingPlus`，后续启动命令中使用了更直观的“寝室台式电脑”。现在也已配对独立的“寝室台式电脑 Wsl Ubuntu”设备，查询时应以设备列表中的名称、设备 ID 和实际在线状态为准。
 
 ### 读取本地目录
 
@@ -585,6 +665,63 @@ flowchart LR
 待 Codex 实现完成，ChatGPT 又可以通过 BRC 读取当前源码，结合之前的方案判断实现是否符合预期。
 
 整个过程中，源码始终以本地项目作为工作源，不需要建立第二份文件同步副本。ChatGPT 获取的是按需发送的工具结果，而非一个永久挂载的本地磁盘。
+
+### 避免 Codex 通过 BRC 访问本地文件
+
+在实际使用中，我发现了一个容易被忽略的问题：网页 ChatGPT 需要通过 BRC 访问本地源码，但本地运行的 Codex 本身已经可以通过原生文件系统和终端工具读取项目。如果 Codex 同时能够调用 BRC MCP，它有时仍会选择 BRC 来访问当前本来就可以直接读取的文件。
+
+这会导致一次本来可以在本机完成的操作，经由公网 Relay 再回到本机 Agent，增加网络延迟、工具调用开销以及对 Agent 在线状态的依赖。更重要的是，这不符合我给 ChatGPT 与 Codex 划分的职责。
+
+```mermaid
+flowchart TD
+    Chat["网页 ChatGPT"] -->|远程 MCP| Relay["公网 BRC Relay"]
+    Relay --> Agent["本地 BRC Agent"]
+    Agent --> Project["本地项目源码"]
+    Codex["本地 Codex"] -->|原生文件系统 / Shell| Project
+    Codex -.不应默认绕行.-> Relay
+```
+
+我的解决办法是在 Codex 的全局 `AGENTS.md` 中明确工具选择原则，而不是在每个项目的 `AGENTS.md` 里重复写同样的规则，也不需要直接禁用 BRC 应用。
+
+### 配置全局 AGENTS.md
+
+默认情况下，Codex 的全局指令文件位于 `~/.codex/AGENTS.md`（如果设置了 `CODEX_HOME`，则使用对应目录）。在 Windows PowerShell 中通常对应：
+
+```text
+%USERPROFILE%\.codex\AGENTS.md
+```
+
+在 Linux / WSL Ubuntu 中通常对应：
+
+```text
+~/.codex/AGENTS.md
+```
+
+Windows 和 WSL 的用户目录相互独立。如果两边都运行 Codex，需要分别检查各自的全局指令文件。在已有文件中追加规则即可，不要覆盖已有的 RTK、CodeGraph 或其他全局配置。
+
+下面是我在 Windows 全局 `AGENTS.md` 中实际采用的规则：
+
+```markdown
+## Local Filesystem Access
+
+- Always use native filesystem and shell tools for files and directories accessible from the current execution environment.
+- Do not use Better Remote Commander (BRC) or other remote filesystem MCP tools to access locally accessible files.
+- Use BRC only when the user explicitly requests it or explicitly requests access to a remote device that cannot be accessed locally.
+- If local filesystem access fails, report the reason instead of automatically falling back to BRC.
+```
+
+这几条规则的含义如下：
+
+| 场景 | 工具选择 |
+| --- | --- |
+| Codex 访问当前执行环境可直接访问的项目 | 原生文件系统和 Shell |
+| 用户明确要求使用 BRC | 使用 BRC |
+| 用户明确要求访问当前环境无法直接访问的远程设备 | 使用 BRC |
+| 原生文件系统访问失败 | 报告原因，不自动回退到 BRC |
+
+修改后开启新的 Codex 会话，使其重新加载全局指令。可以让 Codex 查询当前项目的一级目录，并检查工具调用记录：正常情况下应直接使用本地文件系统或终端，而不是先调用 BRC 查询设备再访问当前项目。
+
+这种方式属于行为指令，不是 MCP 工具权限隔离；如果需要强制禁止 Codex 调用 BRC，仍需在相应客户端关闭该 MCP 工具或限制其权限。这里保留 BRC 的目的是在明确需要远程设备时仍可使用。
 
 ## 安全性与权限控制
 
@@ -657,7 +794,8 @@ flowchart TD
     Chat["ChatGPT / 一个 MCP 应用"] --> Relay["BRC Relay / 一个公网入口"]
     Desktop["寝室台式电脑"] --> Relay
     Laptop["个人笔记本 · 后续接入"] -.-> Relay
-    Linux["Linux 开发机 · 后续接入"] -.-> Relay
+    WSL["寝室台式电脑 Wsl Ubuntu"] --> Relay
+    Linux["其他 Linux 开发机 · 后续接入"] -.-> Relay
 ```
 
 官方还提供 `--install-service` 等启动方式，是否设置自动启动可根据需要决定。本次实际采用的是手动启动 Agent，并计划集成至 Windows Terminal。
@@ -668,7 +806,7 @@ flowchart TD
 
 相比前期尝试的 Cloudflare Tunnel 和 MCPHub，最终方案更贴合我的实际需求：单一公网域名、单一 ChatGPT 应用、可接入多台设备，且本地不需要额外配置公网访问。
 
-目前已经验证了 Windows Agent 配对、设备查询、本地目录读取以及本地 blog 项目的源码分析。对于其他设备接入、严格只读授权、Windows Terminal Profile 和不同版本的长期兼容性，仍应以进一步实际测试为准。
+目前已经验证了 Windows Agent 配对、设备查询、本地目录读取、本地 blog 项目的源码分析，以及独立的 WSL Ubuntu Agent 接入和一级目录读取。另外，我在 Codex 全局 `AGENTS.md` 中明确了本地优先、BRC 按需使用的规则，避免不必要的远程工具绕行。严格只读授权、其他设备接入、不同版本的长期兼容性，以及规则在不同 Codex 会话中的执行情况，仍应以实际测试为准。
 
 最终，我想实现的并不是让 ChatGPT 取代 Codex，而是让它们各司其职：
 
@@ -682,4 +820,6 @@ flowchart TD
 - [BRC 安全说明](https://github.com/shahidx0x/better-remote-commander/blob/main/SECURITY.md)
 - [BRC Releases](https://github.com/shahidx0x/better-remote-commander/releases)
 - [brc-agent npm 包](https://www.npmjs.com/package/brc-agent)
+- [NVM for Windows 文档](https://docs.nvm-windows.com)
+- [Codex AGENTS.md 指南](https://developers.openai.com/codex/guides/agents-md)
 
