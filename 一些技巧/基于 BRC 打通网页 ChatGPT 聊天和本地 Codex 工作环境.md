@@ -2,7 +2,7 @@
 title: "基于 BRC 打通网页 ChatGPT 聊天和本地 Codex 工作环境"
 slug: "b7387f06"
 published: 2026-12-15 15:03:11
-updated: 2026-12-15 20:08:00
+updated: 2026-12-16 19:30:00
 category: "一些技巧"
 draft: false
 lang: zh_CN
@@ -464,19 +464,15 @@ Agent 进程需要保持运行，电脑也必须处于可联网状态。如果�
 
 为了方便日常启动，我希望直接在 Windows Terminal 中创建一个 Profile，而不是额外维护 PowerShell 脚本。
 
-编辑 Windows Terminal 的 `settings.json`，在 `profiles.list` 中增加一个配置项：
+一般都是通过界面添加，输入命令：
 
-```json
-{
-    "name": "Better Remote Commander",
-    "commandline": "powershell.exe -NoExit -Command \"$RelayUrl = 'https://mcp.davidingplus.cn'; $DeviceName = '\u5bdd\u5ba4\u53f0\u5f0f\u7535\u8111'; $AllowedDir = 'D:\\Workspace'; brc-agent.cmd --relay $RelayUrl --name $DeviceName --allow-dir $AllowedDir --no-plugins\"",
-    "startingDirectory": "D:\\Workspace"
-}
+```powershell
+powershell.exe -Command "$RelayUrl = 'https://mcp.davidingplus.cn'; $DeviceName = '寝室台式电脑'; $AllowedDir = 'D:\Workspace'; brc-agent --relay $RelayUrl --name $DeviceName --allow-dir $AllowedDir --no-plugins"
 ```
 
-若通过界面添加，类似如下：
+类似如下：
 
-![image-20261215151733828](https://cdn.davidingplus.cn/images/2026/12/15/image-20261215151733828.png)
+![image-20261216192431434](https://cdn.davidingplus.cn/images/2026/12/16/image-20261216192431434.png)
 
 如需独立的 Profile GUID，可通过 PowerShell 执行 `[guid]::NewGuid()` 生成，再添加 `guid` 字段。这里直接在 Terminal 配置中保存启动命令，不需要额外脚本文件。
 
@@ -541,6 +537,18 @@ find . -mindepth 1 -maxdepth 1 -type d -printf '%f\n'
 ```
 
 此前实际查询返回了 13 个一级目录，没有修改任何文件。需要注意，WSL Agent 必须保持运行，关闭发行版或结束 Agent 进程后，对应设备会变为离线；Windows Agent 可以继续独立工作。
+
+### 集成到 Windows Terminal
+
+同理，输入命令，这里我把 brc-agent.sh 脚本放在了 ~/ 目录下，按照具体位置修改。
+
+```shell
+C:\Windows\system32\wsl.exe -d Ubuntu -- exec $SHELL -ic 'source ~/brc-agent.sh'
+```
+
+类似如下：
+
+![image-20261216192554717](https://cdn.davidingplus.cn/images/2026/12/16/image-20261216192554717.png)
 
 ## ChatGPT MCP 应用配置
 
